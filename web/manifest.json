@@ -1,12 +1,12 @@
 {
-    "name": "cgma",
-    "short_name": "cgma",
+    "name": "CGMA — Portail de mécanisation agricole",
+    "short_name": "CGMA",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F8FAF4",
+    "theme_color": "#004526",
+    "description": "Portail de transparence et de services du Centre Gabonais de Machines Agricoles : parc, tarifs subventionnés, antennes provinciales et espaces métier.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
