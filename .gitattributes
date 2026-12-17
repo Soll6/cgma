@@ -1,0 +1,2 @@
+# Keep shell scripts LF so they run on Linux build images (Vercel).
+*.sh text eol=lf
