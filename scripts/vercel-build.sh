@@ -63,6 +63,9 @@ fi
 
 export PATH="${FLUTTER_DIR}/bin:${PATH}"
 
+# Avoid git "dubious ownership" failures if the SDK comes from a cached clone.
+git config --global --add safe.directory "${FLUTTER_DIR}" 2>/dev/null || true
+
 section "Version Flutter"
 flutter --version || exit 1
 
