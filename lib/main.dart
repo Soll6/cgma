@@ -73,7 +73,13 @@ class CgmaApp extends StatelessWidget {
         },
         Routes.catalogue: (context) {
           final args = ModalRoute.of(context)?.settings.arguments;
-          return CatalogueScreen(homeRoute: args is String ? args : Routes.publicHome);
+          // args peut être un Map {homeRoute: String, role: String} ou juste une String homeRoute
+          String home = args is Map ? (args['homeRoute'] as String? ?? Routes.publicHome) : (args as String? ?? Routes.publicHome);
+          String? role;
+          if (args is Map) {
+            role = args['role'] as String?;
+          }
+          return CatalogueScreen(homeRoute: home, role: role);
         },
         Routes.accessPortal: (_) => const AccessPortalScreen(),
         Routes.securityMfa: (_) => const SecurityMfaScreen(),

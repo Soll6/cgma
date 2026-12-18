@@ -562,7 +562,7 @@ class _PublicHomeScreenState extends State<PublicHomeScreen> {
               CgmaButton(
                 label: 'Explorer le catalogue des équipements',
                 trailingIcon: Icons.arrow_forward,
-                onPressed: () => Navigator.of(context).pushReplacementNamed(Routes.catalogue),
+                onPressed: () => Navigator.of(context).pushReplacementNamed(Routes.catalogue, arguments: {'homeRoute': Routes.publicHome}),
               ),
               CgmaButton(
                 label: 'Accéder à mon espace Producteur',

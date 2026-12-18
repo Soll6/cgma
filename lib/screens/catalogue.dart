@@ -7,11 +7,20 @@ import '../widgets/portal_shell.dart';
 import '../widgets/ui.dart';
 
 class CatalogueScreen extends StatefulWidget {
-  const CatalogueScreen({super.key, this.homeRoute = Routes.publicHome});
+  const CatalogueScreen({
+    super.key,
+    this.homeRoute = Routes.publicHome,
+    this.role,
+  });
 
   /// Portal the "Accueil" link returns to (Public by default, but Producteur,
   /// Agent… when the catalogue is opened from an authenticated portal).
   final String homeRoute;
+
+  /// Role du user connecté ; si 'Responsable d'antenne', le bouton « Gérer
+  /// le catalogue » s'affiche. Valeurs attendues : 'Public', 'Responsable d'antenne',
+  /// ou la chaîne du rôle sélectionné dans AccessPortalScreen.
+  final String? role;
 
   @override
   State<CatalogueScreen> createState() => _CatalogueScreenState();
@@ -24,10 +33,14 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
   String _province = 'Toutes les antennes (9 provinces)';
   int _category = 0;
   bool _availableOnly = false;
+  /// Rôle affiché depuis l'écran d'accès ; utilisé pour conditionner le bouton
+  /// « Gérer le catalogue ».
+  String? _role;
 
   @override
   void initState() {
     super.initState();
+    _role = widget.role;
     _catalog.addListener(_onCatalogChanged);
   }
 
@@ -100,6 +113,18 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
     Navigator.of(context).pushReplacementNamed(Routes.quoteRequest);
   }
 
+  Widget _buildManageButton() {
+    final isResponsable = _role == 'Responsable d''antenne';
+    if (!isResponsable) return const SizedBox.shrink();
+    return CgmaButton(
+      label: 'Gérer le catalogue',
+      icon: Icons.settings_outlined,
+      variant: CgmaButtonVariant.secondary,
+      compact: true,
+      onPressed: () => Navigator.of(context).pushNamed(Routes.adminParc),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final mobile = isMobileWidth(context);
@@ -119,13 +144,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         ),
       ],
       actions: [
-        CgmaButton(
-          label: 'Gérer le catalogue',
-          icon: Icons.settings_outlined,
-          variant: CgmaButtonVariant.secondary,
-          compact: true,
-          onPressed: () => Navigator.of(context).pushNamed(Routes.adminParc),
-        ),
+        _buildManageButton(),
         CgmaButton(
           label: 'Demander un devis',
           icon: Icons.request_quote_outlined,
