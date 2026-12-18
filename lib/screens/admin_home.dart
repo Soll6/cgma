@@ -234,6 +234,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
         children: [
           _buildKpis(),
           ContentSection(vertical: 48, child: _buildInfrastructure()),
+          _buildBackoffices(),
           _buildSecurityAlerts(),
         ],
       ),
@@ -490,6 +491,108 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
         const SizedBox(height: 6),
         CgmaProgressBar(value: value, color: color, height: 8),
       ],
+    );
+  }
+
+  Widget _buildBackoffices() {
+    const modules = [
+      (
+        title: 'Parc & catalogue',
+        description: 'Machines, statuts de disponibilité, tarifs et fiches QR du parc national.',
+        route: Routes.adminParc,
+        icon: Icons.agriculture_outlined,
+      ),
+      (
+        title: 'Formations',
+        description: 'Catalogue, sessions par antenne, inscriptions et attestations certifiées.',
+        route: Routes.adminFormations,
+        icon: Icons.school_outlined,
+      ),
+      (
+        title: 'Notifications',
+        description: 'Modèles de messages, audiences et diffusion FCM / SMS / e-mail.',
+        route: Routes.adminNotifications,
+        icon: Icons.campaign_outlined,
+      ),
+      (
+        title: 'Parcelles & membres',
+        description: 'Validation GPS des parcelles et annuaire des membres de coopératives.',
+        route: Routes.adminParcelles,
+        icon: Icons.map_outlined,
+      ),
+      (
+        title: 'Subventions',
+        description: 'Enveloppe nationale T4, dotations par province et validation DG.',
+        route: Routes.adminSubventions,
+        icon: Icons.account_balance_outlined,
+      ),
+      (
+        title: 'Fournisseurs & pièces',
+        description: 'Fournisseurs agréés, références pièces et seuils de réapprovisionnement.',
+        route: Routes.adminFournisseurs,
+        icon: Icons.local_shipping_outlined,
+      ),
+    ];
+    return ContentSection(
+      vertical: 48,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Backoffices métier', style: AppText.headlineMd),
+          const SizedBox(height: 4),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Text(
+              'Gestion des données de référence du parc, des formations, des notifications, des coopératives, des subventions et des approvisionnements.',
+              style: AppText.bodyMd.copyWith(color: CgmaColors.onSurfaceVariant),
+            ),
+          ),
+          const SizedBox(height: 20),
+          ResponsiveGrid(
+            columns: 3,
+            tabletColumns: 2,
+            spacing: 16,
+            runSpacing: 16,
+            children: [
+              for (final module in modules)
+                CgmaCard(
+                  padding: const EdgeInsets.all(20),
+                  onTap: () => Navigator.of(context).pushNamed(module.route),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          IconTile(module.icon, size: 40),
+                          const Spacer(),
+                          const CgmaBadge('Actif', tone: CgmaBadgeTone.success),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Text(module.title, style: AppText.titleLg),
+                      const SizedBox(height: 6),
+                      Text(
+                        module.description,
+                        style: AppText.bodySm.copyWith(color: CgmaColors.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          Text(
+                            'Ouvrir le backoffice',
+                            style: AppText.labelSm.copyWith(color: CgmaColors.primary, fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(Icons.arrow_forward, size: 14, color: CgmaColors.primary),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

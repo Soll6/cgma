@@ -45,6 +45,12 @@ abstract final class Routes {
   static const adminHome = '/admin';
   static const adminUsers = '/admin/utilisateurs';
   static const adminReferentiels = '/admin/referentiels';
+  static const adminParc = '/admin/parc';
+  static const adminFormations = '/admin/formations';
+  static const adminNotifications = '/admin/notifications';
+  static const adminParcelles = '/admin/parcelles';
+  static const adminSubventions = '/admin/subventions';
+  static const adminFournisseurs = '/admin/fournisseurs';
 
   // Accès & sécurité
   static const accessPortal = '/acces';

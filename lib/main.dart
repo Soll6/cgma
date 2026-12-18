@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 import 'routes.dart';
 import 'screens/access_portal.dart';
 import 'screens/achats_stocks.dart';
+import 'screens/admin_fournisseurs.dart';
+import 'screens/admin_formations.dart';
 import 'screens/admin_home.dart';
+import 'screens/admin_notifications.dart';
+import 'screens/admin_parc.dart';
+import 'screens/admin_parcelles.dart';
 import 'screens/admin_referentiels.dart';
+import 'screens/admin_subventions.dart';
 import 'screens/admin_users.dart';
 import 'screens/agent_caisse.dart';
 import 'screens/agent_demandes.dart';
@@ -109,6 +115,12 @@ class CgmaApp extends StatelessWidget {
         Routes.adminHome: (_) => const AdminHomeScreen(),
         Routes.adminUsers: (_) => const AdminUsersScreen(),
         Routes.adminReferentiels: (_) => const AdminReferentielsScreen(),
+        Routes.adminParc: (_) => const AdminParcScreen(),
+        Routes.adminFormations: (_) => const AdminFormationsScreen(),
+        Routes.adminNotifications: (_) => const AdminNotificationsScreen(),
+        Routes.adminParcelles: (_) => const AdminParcellesScreen(),
+        Routes.adminSubventions: (_) => const AdminSubventionsScreen(),
+        Routes.adminFournisseurs: (_) => const AdminFournisseursScreen(),
 
         // Profils (8 rôles)
         Routes.profileProducer: (_) => const ProfileProducerScreen(),

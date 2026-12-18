@@ -1,132 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../data/parc.dart';
 import '../routes.dart';
 import '../theme/tokens.dart';
 import '../widgets/portal_shell.dart';
 import '../widgets/ui.dart';
-
-class _Machine {
-  const _Machine({
-    required this.code,
-    required this.owner,
-    required this.name,
-    required this.category,
-    required this.province,
-    required this.description,
-    required this.tag,
-    required this.price,
-    required this.unit,
-    required this.status,
-    required this.image,
-    this.available = true,
-  });
-
-  final String code;
-  final String owner;
-  final String name;
-  final String category;
-  final String province;
-  final String description;
-  final String tag;
-  final String price;
-  final String unit;
-  final String status;
-  final String image;
-  final bool available;
-}
-
-const _machines = <_Machine>[
-  _Machine(
-    code: 'CGMA-EST-014',
-    owner: 'État',
-    name: 'Massey Ferguson 4709 (90 CV)',
-    category: 'Tracteurs',
-    province: 'Estuaire',
-    description: 'Antenne Estuaire · Compteur : 1 420 h. Compatible charrue 3 socs, gyrobroyeur 1,8 m et semoir.',
-    tag: 'Sans agent : certificat CGMA requis',
-    price: '35 000 FCFA',
-    unit: '/ ha',
-    status: 'Disponible',
-    image: 'node_8506726949252215900__img1.jpg',
-  ),
-  _Machine(
-    code: 'CGMA-EST-041',
-    owner: 'État',
-    name: 'Charrue à disques 3 socs',
-    category: 'Attelages & sols',
-    province: 'Estuaire',
-    description: 'Antenne Estuaire · Attelage 3 points catégorie II. Recommandée pour tracteurs 75 à 110 CV.',
-    tag: 'Compatible : MF 4709, JD 5075E',
-    price: '12 000 FCFA',
-    unit: '/ ha',
-    status: 'Disponible',
-    image: 'node_8506726949252215900__img2.jpg',
-  ),
-  _Machine(
-    code: 'CGMA-NGO-008',
-    owner: 'État',
-    name: 'Moissonneuse Yanmar YH850',
-    category: 'Récolte',
-    province: 'Ngounié',
-    description: 'Antenne Ngounié (Mouila) · Compteur : 680 h. Récolte riziculture et céréales sur parcelles planes.',
-    tag: 'Agent technique terrain inclus',
-    price: '42 000 FCFA',
-    unit: '/ ha',
-    status: 'Disponible',
-    image: 'node_8506726949252215900__img3.jpg',
-  ),
-  _Machine(
-    code: 'CGMA-WOL-019',
-    owner: 'État',
-    name: 'Gyrobroyeur lourd 1,80 m',
-    category: 'Attelages & sols',
-    province: 'Woleu-Ntem',
-    description: 'Antenne Woleu-Ntem (Oyem) · Retour prévu le 22 déc. 2026. Nettoyage jachères et sous-bois.',
-    tag: 'Requiert tracteur ≥ 85 CV',
-    price: '24 000 FCFA',
-    unit: '/ ha',
-    status: 'En mission',
-    image: 'node_8506726949252215900__img4.jpg',
-    available: false,
-  ),
-  _Machine(
-    code: 'CGMA-OGL-011',
-    owner: 'Coopérative',
-    name: 'Remorque basculante 6 T',
-    category: 'Transport',
-    province: 'Ogooué-Lolo',
-    description: 'Antenne Ogooué-Lolo (Koulamoutou) · Évacuation récoltes et intrants sur pistes rurales.',
-    tag: 'Compatible : Tout tracteur ≥ 65 CV',
-    price: '12 000 FCFA',
-    unit: '/ h',
-    status: 'Disponible',
-    image: 'node_8506726949252215900__img5.jpg',
-  ),
-  _Machine(
-    code: 'CGMA-HOG-005',
-    owner: 'État',
-    name: 'John Deere 5075E (75 CV)',
-    category: 'Tracteurs',
-    province: 'Haut-Ogooué',
-    description: 'Antenne Haut-Ogooué (Franceville) · Compteur : 2 110 h. Révision préventive jusqu\'au 20 déc.',
-    tag: 'OT préventif GMAO en cours',
-    price: '30 000 FCFA',
-    unit: '/ ha',
-    status: 'Maintenance',
-    image: 'node_8506726949252215900__img6.jpg',
-    available: false,
-  ),
-];
-
-const _categories = ['Tout le parc (6)', 'Tracteurs (2)', 'Attelages & sols (2)', 'Récolte (1)', 'Transport (1)'];
-const _provinceOptions = [
-  'Toutes les antennes (9 provinces)',
-  'Estuaire (Libreville / Ntoum)',
-  'Woleu-Ntem (Oyem)',
-  'Ngounié (Mouila)',
-  'Haut-Ogooué (Franceville)',
-  'Ogooué-Lolo (Koulamoutou)',
-];
 
 class CatalogueScreen extends StatefulWidget {
   const CatalogueScreen({super.key, this.homeRoute = Routes.publicHome});
@@ -141,28 +19,53 @@ class CatalogueScreen extends StatefulWidget {
 
 class _CatalogueScreenState extends State<CatalogueScreen> {
   final _searchController = TextEditingController();
+  final _catalog = ParcCatalog.instance;
   String _search = '';
-  String _province = _provinceOptions.first;
+  String _province = 'Toutes les antennes (9 provinces)';
   int _category = 0;
   bool _availableOnly = false;
 
   @override
+  void initState() {
+    super.initState();
+    _catalog.addListener(_onCatalogChanged);
+  }
+
+  void _onCatalogChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    _catalog.removeListener(_onCatalogChanged);
     _searchController.dispose();
     super.dispose();
   }
+
+  List<String> get _categoryLabels => [
+        'Tout le parc (${_catalog.machines.length})',
+        'Tracteurs (${_catalog.countByCategory('Tracteurs')})',
+        'Attelages & sols (${_catalog.countByCategory('Attelages & sols')})',
+        'Récolte (${_catalog.countByCategory('Récolte')})',
+        'Transport (${_catalog.countByCategory('Transport')})',
+      ];
+
+  List<String> get _provinceOptions => [
+        'Toutes les antennes (9 provinces)',
+        for (final entry in parcProvinces.entries) '${entry.key} (${entry.value})',
+      ];
 
   void _resetFilters() {
     _searchController.clear();
     setState(() {
       _search = '';
-      _province = _provinceOptions.first;
+      _province = 'Toutes les antennes (9 provinces)';
       _category = 0;
       _availableOnly = false;
     });
   }
 
-  bool _matchesCategory(_Machine m) {
+  bool _matchesCategory(ParcMachine m) {
     switch (_category) {
       case 1:
         return m.category == 'Tracteurs';
@@ -177,9 +80,9 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
     }
   }
 
-  bool _matchesProvince(_Machine m) => _province.startsWith('Toutes') || _province.startsWith(m.province);
+  bool _matchesProvince(ParcMachine m) => _province.startsWith('Toutes') || _province.startsWith(m.province);
 
-  bool _matchesSearch(_Machine m) {
+  bool _matchesSearch(ParcMachine m) {
     if (_search.trim().isEmpty) return true;
     final q = _search.trim().toLowerCase();
     return m.name.toLowerCase().contains(q) ||
@@ -188,11 +91,11 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         m.category.toLowerCase().contains(q);
   }
 
-  List<_Machine> get _filtered => _machines
+  List<ParcMachine> get _filtered => _catalog.machines
       .where((m) => _matchesCategory(m) && _matchesProvince(m) && _matchesSearch(m) && (!_availableOnly || m.available))
       .toList();
 
-  void _reserve(_Machine m) {
+  void _reserve(ParcMachine m) {
     showCgmaMessage(context, '${m.name} ajouté à votre demande de devis (${m.code}).');
     Navigator.of(context).pushReplacementNamed(Routes.quoteRequest);
   }
@@ -216,6 +119,13 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         ),
       ],
       actions: [
+        CgmaButton(
+          label: 'Gérer le catalogue',
+          icon: Icons.settings_outlined,
+          variant: CgmaButtonVariant.secondary,
+          compact: true,
+          onPressed: () => Navigator.of(context).pushNamed(Routes.adminParc),
+        ),
         CgmaButton(
           label: 'Demander un devis',
           icon: Icons.request_quote_outlined,
@@ -273,12 +183,12 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         ),
       ],
     );
-    const stats = Column(
+    final stats = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MetaPill(icon: Icons.agriculture_outlined, label: '161 / 184 machines disponibles'),
-        SizedBox(height: 8),
-        MetaPill(icon: Icons.schedule_outlined, label: 'Réponse devis ≤ 48 h ouvrées'),
+        MetaPill(icon: Icons.agriculture_outlined, label: '${_catalog.availableCount} / ${_catalog.machines.length} machines disponibles'),
+        const SizedBox(height: 8),
+        const MetaPill(icon: Icons.schedule_outlined, label: 'Réponse devis ≤ 48 h ouvrées'),
       ],
     );
     final filters = Column(
@@ -365,7 +275,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
           ),
         const SizedBox(height: 16),
         FilterPills(
-          labels: _categories,
+          labels: _categoryLabels,
           initialIndex: _category,
           onChanged: (i) => setState(() => _category = i),
         ),
@@ -403,7 +313,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
         child: Text(text, style: AppText.labelLg),
       );
 
-  Widget _machineCard(BuildContext context, _Machine m) {
+  Widget _machineCard(BuildContext context, ParcMachine m) {
     final Color badgeBg;
     final Color badgeFg;
     switch (m.status) {
@@ -413,11 +323,14 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
       case 'Maintenance':
         badgeBg = CgmaColors.errorContainer;
         badgeFg = CgmaColors.onErrorContainer;
+      case 'Réformée':
+        badgeBg = CgmaColors.surfaceContainer;
+        badgeFg = CgmaColors.onSurfaceVariant;
       default:
         badgeBg = CgmaColors.successContainer;
         badgeFg = CgmaColors.onSuccessContainer;
     }
-    final bool available = m.status == 'Disponible';
+    final bool available = m.available;
     final bool planned = m.status == 'En mission';
     return CgmaCard(
       padding: EdgeInsets.zero,
@@ -488,7 +401,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
                     children: [
                       Text('Tarif Social', style: AppText.labelSm.copyWith(color: CgmaColors.onSurfaceVariant, fontWeight: FontWeight.w400)),
                       const SizedBox(height: 2),
-                      Text('${m.price} ${m.unit}', style: AppText.titleLg.copyWith(fontFamily: CgmaFonts.mono, fontWeight: FontWeight.w600, fontSize: 18)),
+                      Text('${m.priceLabel} ${m.unit}', style: AppText.titleLg.copyWith(fontFamily: CgmaFonts.mono, fontWeight: FontWeight.w600, fontSize: 18)),
                     ],
                   ),
                 ),

@@ -33,6 +33,12 @@ const _config = ProfileConfig(
     ProfileNavEntry('Supervision NOC', Routes.adminHome, icon: Icons.dns_outlined),
     ProfileNavEntry('Utilisateurs & rôles', Routes.adminUsers, icon: Icons.group_outlined),
     ProfileNavEntry('Référentiels', Routes.adminReferentiels, icon: Icons.tune),
+    ProfileNavEntry('Parc & catalogue', Routes.adminParc, icon: Icons.agriculture_outlined),
+    ProfileNavEntry('Formations', Routes.adminFormations, icon: Icons.school_outlined),
+    ProfileNavEntry('Notifications', Routes.adminNotifications, icon: Icons.campaign_outlined),
+    ProfileNavEntry('Parcelles & membres', Routes.adminParcelles, icon: Icons.map_outlined),
+    ProfileNavEntry('Subventions', Routes.adminSubventions, icon: Icons.account_balance_outlined),
+    ProfileNavEntry('Fournisseurs & pièces', Routes.adminFournisseurs, icon: Icons.local_shipping_outlined),
   ],
   bannerActions: [
     ProfileAction(

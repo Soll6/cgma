@@ -70,6 +70,14 @@ const List<ScreenGroup> screenGroups = [
     ScreenLink('Rapports trimestriels certifiés', Routes.tutelleRapports, Icons.summarize_outlined, subtitle: 'Génération scellée SHA-256, archive, diffusion'),
     ScreenLink("Journal d'audit immuable", Routes.tutelleAudit, Icons.verified_user_outlined, subtitle: 'Chaîne SHA-256, vérification d\'intégrité, export'),
   ]),
+  ScreenGroup('Administration · Backoffices métier', [
+    ScreenLink('Parc & catalogue machines', Routes.adminParc, Icons.agriculture_outlined, subtitle: 'Machines, statuts, tarifs, fiches QR'),
+    ScreenLink('Formations & certifications', Routes.adminFormations, Icons.school_outlined, subtitle: 'Catalogue, sessions, inscriptions, attestations'),
+    ScreenLink('Modèles & diffusion notifications', Routes.adminNotifications, Icons.campaign_outlined, subtitle: 'Modèles FCM/SMS/e-mail, audiences, historique'),
+    ScreenLink('Parcelles & membres des coopératives', Routes.adminParcelles, Icons.map_outlined, subtitle: 'Validation GPS, annuaire membres, certifications'),
+    ScreenLink('Enveloppe & dotations subventions', Routes.adminSubventions, Icons.account_balance_outlined, subtitle: 'Répartition 9 provinces, validation DG'),
+    ScreenLink('Fournisseurs & pièces détachées', Routes.adminFournisseurs, Icons.local_shipping_outlined, subtitle: 'Fournisseurs agréés, références, réapprovisionnement'),
+  ]),
   ScreenGroup('Profils (8 rôles)', [
     ScreenLink('Profil — Producteur / Coopérative', Routes.profileProducer, Icons.badge_outlined),
     ScreenLink("Profil — Agent d'antenne", Routes.profileAgent, Icons.badge_outlined),
